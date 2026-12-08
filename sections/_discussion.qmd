@@ -1,5 +1,28 @@
 # Discussion {#sec-discussion}
 
-Discussion here.
+## Scientific Impact
 
-{{< lipsum 1 >}}
+ResNet, son on yılın en çok atıf alan yapay zekâ makalelerinden biridir. Etkisi bilgisayarlı görüyle sınırlı kalmadı. Derin ağların nasıl tasarlanacağına dair genel kabulü kökten değiştirdi.
+
+Önce evrişimli mimariler dönüştü. Yazarların kendileri aynı yıl içinde ön aktivasyonlu (*pre-activation*) blokları sundu [@he2016identity]. Hemen ardından gelen DenseNet [@huang2017] (toplama yerine kanal birleştirme), ResNeXt, MobileNetV2 ve ConvNeXt gibi pek çok model doğrudan artık bağlantı mantığının üzerine kuruldu.
+
+Daha da büyük sıçrama doğal dil işlemede yaşandı. Günümüzdeki büyük dil modellerinin temelini atan Transformer mimarisi [@vaswani2017], her öz-dikkat ve ileri beslemeli alt katmanın çıkışında ResNet'in artık bağlantısını ($\text{LayerNorm}(x + \text{Sublayer}(x))$) kullanır. Kestirme bağlantılar olmasaydı, bugün onlarca katmandan oluşan büyük dil modellerini eğitmek büyük olasılıkla mümkün olmayacaktı. Pratik uygulamalara baktığımızda ise tıbbi görüntülemeden (MR ve röntgenlerde tümör tespiti) otonom araç algılamasına, uydu görüntüsü analizinden endüstriyel hata kontrolüne kadar pek çok sahada ResNet-50 ve ResNet-101 hâlâ güvenilir bir başlangıç omurgası olarak kullanılmaktadır.
+
+## General Evaluation
+
+### Strengths
+
+ResNet'i kalıcı kılan şey, fikrinin yalınlığıdır. Tek bir toplama işlemiyle yüzlerce katmanlı ağların önünü açar ve bunu ek parametre yükü bindirmeden yapar. Darboğaz bloğu sayesinde derinlik ile işlem maliyeti arasındaki dengeyi başarıyla kurar. Tek tip, modüler yapısı GPU donanımlarında verimli çalışır. Transfer öğrenme senaryolarında da son derece sağlam özellik temsilleri üretir.
+
+### Weaknesses and Limitations
+
+Öne çıkan sınırlılıklarını şöyle sıralayabiliriz:
+
+- **Aşırı Derinlikte Ezberleme:** 1202 katmanlı CIFAR-10 deneyinde görüldüğü gibi, optimizasyon çözülse bile veri miktarı yetersizse ağ veriyi ezberlemeye başlar.
+- **Bellek Yükü:** Kestirme bağlantılar, geri yayılım sırasında ara aktivasyon haritalarının bellekte tutulmasını gerektirir. Çok derin modellerde GPU bellek tüketimi ciddi biçimde yükselir.
+- **Yerel Alıcı Alan Sınırı:** Yapı bütünüyle $3 \times 3$ yerel evrişimlere dayandığından, görüntüdeki uzak noktalar arasındaki küresel ilişkileri kurmada öz-dikkat tabanlı Vision Transformer (ViT) modellerinin gerisinde kalır.
+- **Eşit Kanal Ağırlığı:** Orijinal bloklar tüm özellik kanallarına aynı önemi verir; hangi kanalın o an daha kritik olduğunu ayırt eden dinamik bir mekanizma barındırmaz.
+
+### Areas for Improvement
+
+Bu zayıf noktalar sonraki araştırmalarda çeşitli yollarla telafi edildi. Toplu normalizasyon ile ReLU'nun evrişimden önceye alındığı ön aktivasyonlu bloklar [@he2016identity] gradyan akışını daha da pürüzsüzleştirir. Kanal önemini dinamik olarak ayarlayan Squeeze-and-Excitation (SE) modülleri, eğitimde katmanları rastgele atlayarak ezberlemeyi azaltan stokastik derinlik (*stochastic depth*) tekniği ve küresel bağlam yakalayan hibrit CNN-Transformer mimarileri, klasik ResNet'i günümüz ihtiyaçlarına uyarlamanın en etkili yolları arasında yer alır.
