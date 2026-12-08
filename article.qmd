@@ -1,6 +1,6 @@
 ---
-title: "Deep Residual Learning for Image Recognition (ResNet): Teknik İnceleme ve Eleştirel Değerlendirme"
-shorttitle: " (ResNet): Teknik İnceleme ve Eleştirel Değerlendirme"
+title: "Deep Residual Learning for Image Recognition (ResNet) Teknik İnceleme ve Eleştirel Değerlendirme"
+shorttitle: " (ResNet) Teknik İnceleme ve Eleştirel Değerlendirme"
 # abstract: see abstract.yml
 keywords:
   - Derin öğrenme 
