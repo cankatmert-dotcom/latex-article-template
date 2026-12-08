@@ -1,11 +1,15 @@
 ---
-title: "Example title here"
-shorttitle: "Example title"
+title: "Deep Residual Learning for Image Recognition (ResNet): Teknik İnceleme ve Eleştirel Değerlendirme"
+shorttitle: " (ResNet): Teknik İnceleme ve Eleştirel Değerlendirme"
 # abstract: see abstract.yml
 keywords:
-  - article
-  - template
-  - simple
+  - Derin öğrenme 
+  - ResNet 
+  - artık öğrenme 
+  - evrişimli sinir ağları 
+  - bozulma problemi 
+  - kestirme bağlantılar 
+  - görüntü tanıma
 ---
 
 {{< include /sections/_introduction.qmd >}}
@@ -23,7 +27,6 @@ keywords:
 <!-- To add appendices, include /sections/_appendices.qmd here (before the references). -->
 
 <!-- Acknowledgements, funding: see filters/back-matter.lua -->
-{{< include /sections/_back-matter.qmd >}}
 
 # References {.unnumbered}
 
