@@ -1,29 +1,11 @@
 # Introduction {#sec-introduction}
 
-We suggest to follow the CARS model of Swales [@Swales2014Create] in introductions.
-See more information in the `references` folder of the GitHub repository.
+## Purpose of the Paper
 
-- **Move 1:** Establishing a Territory
-  - **Step 1:** Claiming Centrality
-  - **Step 2:** Making Topic Generalizations
-  - **Step 3:** Reviewing Previous Items of Research.
-    I prefer this part to be a short one.
-    I only reference important research here and include a more comprehensive separate related work section in my articles.
-    If possible cite from the target journal in this part.
-- **Move 2:** Establishing a Niche
-  - **Way 1:** Counter-claiming
-  - **Way 2:** Indicating a Gap
-  - **Way 3:** Question-raising
-  - **Way 4:** Continuing a Tradition
-- **Move 3:** Occupying a Niche.
-  Steps (1A or 1B) are almost always present, but other steps could be skipped.
-  - **Step 1A:** Outlining Purposes
-  - **Step 1B:** Announcing Present Research
+Evrişimli sinir ağları (CNN) büyük ölçekli görüntü sınıflandırmada öne çıktığından beri araştırmacıların zihninde tek bir soru dolaşıyordu. Katman ekledikçe ağ gerçekten daha mı akıllı olur? Kâğıt üzerinde mantıklı görünür. İlk katmanlar çizgileri, renk geçişlerini ve basit dokuları seçer. Orta katmanlar bunları birleştirip kulak, tekerlek ya da pencere gibi parçalara dönüştürür. En üstteki katmanlar ise nesnenin bütününü kavrar [@simonyan2015; @szegedy2015]. Demek ki derinlik, zengin özellik çıkarımı için doğrudan bir kaldıraçtır.
 
-It is good practice to cite your target journal in present research.
-For example @Dalkilic2025 did XYZ.
-Citing at least 3-5 recent articles (last 5 years) from your target journal prevents desk reject from most journals.
+Pratikte ise bambaşka bir tabloyla karşılaşıldı. Ağları derinleştirmeye çalışırken önce kaybolan ve patlayan gradyan sorunu çıktı. Geri yayılımda hata sinyali katmanlar boyunca çarpıldıkça ya sıfıra iniyor ya da kontrolden çıkıyordu. Ağırlık ilklendirme yöntemleri ve toplu normalizasyon (*Batch Normalization*) [@ioffe2015] bu ilk duvarı büyük ölçüde yıktı. Ağlar artık yakınsıyordu. Ama tam rahat nefes alınacakken çok daha şaşırtıcı bir sorun belirdi: bozulma (*degradation*) problemi [@he2016].
 
+He ve arkadaşları CIFAR-10 üzerinde 20 katmanlı ve 56 katmanlı iki düz (*plain*) ağı yan yana eğittiğinde ilginç bir sonuç gördü. Daha derin olan 56 katmanlı ağ daha başarısızdı. İlk akla gelen açıklama ezberleme (*overfitting*) oldu. Fakat eğitim hatasına bakıldığında meselenin ezberleme olmadığı anlaşıldı. 56 katmanlı ağ daha eğitim aşamasındayken bile 20 katmanlı ağın gerisinde kalıyordu [@he2016]. İşin aslı, sorun doğrudan optimizasyondu. Şöyle düşünelim: Elimizde iyi çalışan 20 katmanlı bir ağ var. Üstüne 36 katman daha ekleyip bunlara "gelen veriyi hiç değiştirmeden aktar" yani birim dönüşüm (*identity mapping*) uygulasak, yeni ağ en az eskisi kadar başarılı olmalıdır. Teoride bu kadar açık olan bir çözüm, pratikte çok katmanlı doğrusal olmayan yapılarla bir türlü yakınsanamıyordu.
 
-  - **Step 2:** Announcing Principal Findings
-  - **Step 3:** Indicating the Structure of the Research Article
+Makalenin asıl amacı tam da bu noktada netleşiyor. Optimizasyon engelini aşmak ve o güne kadar denenmemiş derinlikteki ağları kararlı biçimde eğitebilmek. Neden bu kadar önemliydi bu hedef? Çünkü görsel algı yalnızca bir fotoğrafa "kedi" ya da "araba" etiketi yapıştırmaktan ibaret değil. Nesne tespiti, piksel düzeyinde bölütleme ve sahne anlama gibi karmaşık problemlerin hepsi güçlü bir özellik çıkarıcı omurgaya dayanır. Derinlik sınırı aşılmadan bilgisayarlı görünün bir üst lige çıkması mümkün değildi.
