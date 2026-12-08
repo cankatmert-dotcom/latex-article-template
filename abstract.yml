@@ -3,12 +3,18 @@
 # (*emphasis*, citations [@key]); separate paragraphs with an empty line.
 
 abstract: |
-  ABSTRACT HERE
 
-  This article template is created to change more easily between different journal templates.
-  Write the article once in Markdown and render it with the profile of your target journal.
-  Please check your journal's latest author guidelines; if necessary, update the class or
-  CSL files of the corresponding profile.
+Görüntü tanımada evrişimli sinir ağları yıllar içinde büyük bir ivme yakaladı. 
+Ağlar derinleştikçe başarı da artacak sanılıyordu. Ancak işler sahada pek öyle yürümedi. 
+Katman sayısı belirli bir eşiği geçince modeller öğrenmekte zorlanmaya, 
+hatta daha sığ rakiplerinden kötü sonuçlar vermeye başladı. Literatüre bozulma 
+(*degradation*) adıyla geçen bu tıkanıklık, derin öğrenmenin önündeki en zor engellerinden 
+biriydi. Bu raporda Kaiming He ve ekibinin 2016 yılında yayımladığı *Deep Residual 
+Learning for Image Recognition (ResNet)* çalışması mercek altına alınmıştır. Makalenin 
+hangi temel soruna odaklandığı, literatürdeki boşluğu nasıl doldurduğu, artık öğrenme 
+(*residual learning*) yaklaşımının çalışma mantığı ve deneysel bulguları ayrıntılı biçimde 
+ele alınmaktadır. Son kısımda ise ResNet'in bugün hâlâ süren bilimsel yansımaları ile 
+açıkta kalan yönleri tartışılmaktadır.
 
   Use GitHub issues for bugs or change requests, enhancements.
   According to my time, I will try to resolve them.
