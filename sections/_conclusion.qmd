@@ -1,5 +1,5 @@
 # Conclusion {#sec-conclusion}
 
-Conclusion here.
+## Conclusion
 
-{{< lipsum 1 >}}
+*Deep Residual Learning for Image Recognition* makalesi, derin ağların neden belirli bir sınırdan sonra öğrenemediğini isabetle teşhis edip son derece sade bir çözüm ($y = \mathcal{F}(x) + x$) ortaya koydu. ImageNet ve MS COCO'da kazanılan birincilikler, bu yaklaşımın yalnızca kuramsal bir buluş olmadığını, sahada da rakiplerine açık fark attığını kanıtladı. Üzerinden on yıl geçmiş olmasına karşın artık bağlantılar, modern yapay zekâ mimarilerinin vazgeçilmez yapı taşı olmayı sürdürüyor.
