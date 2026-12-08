@@ -5,29 +5,4 @@
 
 author:
   - name: Cankat Mert AYAN
-    email: cankatmert@icloud.com
     corresponding: true
-    orcid: 0000-2234-4453-2414
-    affiliations:
-      - ref: inst1
-  - name: Firstname Lastname
-    email: author2@example.com
-    affiliations:
-      - ref: inst2
-
-affiliations:
-  - id: inst1
-    name: National Defense University, Military Academy 
-    department: Computer Engineering
-    address: Devlet Mah. Kara Harp Okulu Cd.
-    city: Ankara
-    postal-code: "06420"
-    region: Ankara
-    country: Türkiye
-  - id: inst2
-    name: Organization 2
-    department: Department
-    address: Address line
-    city: CityName
-    postal-code: "00000"
-    country: Country
