@@ -1,18 +1,47 @@
 # Methods {#sec-methods}
 
-{{< lipsum 1 >}}
+## Methodology
 
-While using tables, put the table in a different file like the example below,
-and include it with the `include` shortcode.
-The table label and its filename should be the same, as in @tbl-templates.
-Write tables as Markdown pipe tables so that they work in both PDF and Word outputs.
-You can use <https://www.tablesgenerator.com/markdown_tables> to generate Markdown tables
-from Excel or CSV data.
+### General Working Principle and Mathematical Framework
 
-{{< include /tables/_table-templates.qmd >}}
+Ardışık birkaç katmandan oluşan bir bloğa $x$ girdisi geldiğini ve ulaşmak istediğimiz ideal dönüşümün $\mathcal{H}(x)$ olduğunu varsayalım. Katmanların doğrudan $\mathcal{H}(x)$ fonksiyonunu yakınsaması yerine, $\mathcal{F}(x) := \mathcal{H}(x) - x$ farkını öğrenmesi hedeflenir. Bloğun çıktısı böylece şu biçimi alır:
 
-{{< lipsum 1 >}}
+$$
+y = \mathcal{F}(x, \{W_i\}) + x
+$$ {#eq-residual}
 
-Figures are written as Markdown images with a label, see @fig-example.
+İki ağırlık katmanından oluşan standart bir blokta artık kısım $\mathcal{F} = W_2 \sigma(W_1 x)$ şeklinde hesaplanır; burada $\sigma$, ReLU aktivasyonudur. Toplama işleminden sonra bir ReLU daha uygulanır. Peki neden bu yapı öğrenmeyi bu kadar rahatlatıyor? Bir katman bloğunun veriyi değiştirmeden geçirmesi gereken bir durum düşünelim. Ağırlıkları sıfıra çekip $\mathcal{F}(x) = 0$ elde etmek, doğrusal olmayan katmanlarla sıfırdan birim dönüşüm kurmaktan çok daha zahmetsizdir.
 
-![Example logo](/images/latex-logo.png){#fig-example width=40%}
+Ağ boyunca özellik haritalarının boyutu sabit kalmaz. Evre geçişlerinde görüntünün eni ve boyu yarıya iner, kanal sayısı iki katına çıkar. Boyutlar farklılaştığında $x$ ile $\mathcal{F}(x)$ doğrudan toplanamaz. Yazarlar bu uyuşmazlığı kestirme yola doğrusal bir projeksiyon matrisi $W_s$ (uygulamada adım sayısı 2 olan $1 \times 1$ evrişim) yerleştirerek giderir:
+
+$$
+y = \mathcal{F}(x, \{W_i\}) + W_s x
+$$ {#eq-projection}
+
+Eğitim sırasındaki asıl avantaj ise geri yayılım denkleminde kendini belli eder. Kayıp fonksiyonu $\mathcal{L}$'nin girdi $x$'e göre türevi alındığında aşağıdaki ifade çıkar:
+
+$$
+\frac{\partial \mathcal{L}}{\partial x} = \frac{\partial \mathcal{L}}{\partial y} \left(1 + \frac{\partial \mathcal{F}}{\partial x}\right)
+$$ {#eq-gradient}
+
+Parantez içindeki "1" bütün dengeyi değiştirir. Aradaki katmanların türevleri ne kadar küçülürse küçülsün, hata sinyali bu sabit yol üzerinden ilk katmanlara kadar kayıpsız ulaşır. Bir bakıma ağın içinde kesintisiz bir gradyan otoyolu açılmış olur.
+
+### Core Architectural Components and Data Flow
+
+ResNet baştan sona saf bir evrişimli sinir ağıdır. İçinde dikkat (*attention*) mekanizması ya da klasik bir *encoder-decoder* yapısı bulunmaz. ImageNet için ağa $224 \times 224 \times 3$ boyutunda RGB görüntüler verilir. Veri ilk olarak $7 \times 7$ çekirdekli, 64 filtreli (adım 2) bir evrişim katmanından ve $3 \times 3$ maksimum havuzlamadan (adım 2) geçer. Bu giriş adımı görüntüyü $56 \times 56 \times 64$ boyutuna küçültür.
+
+Ardından dört ana artık evresi (`conv2_x`–`conv5_x`) başlar. Her yeni evrede adım 2'li evrişimle uzamsal boyut yarılanır ($56 \rightarrow 28 \rightarrow 14 \rightarrow 7$), kanal sayısı ise iki katına çıkar. Her evrişimden hemen sonra, aktivasyondan önce toplu normalizasyon [@ioffe2015] uygulanır. Son evrenin çıktısı $7 \times 7$ boyutundadır. Burada VGG'deki gibi milyonlarca parametreli tam bağlantılı katmanlar yoktur; bunun yerine *Global Average Pooling* ile her kanalın ortalaması alınır. En sondaki 1000 nöronlu tam bağlantılı katman ve Softmax, her sınıf için olasılık skorlarını üretir.
+
+Derinlik arttıkça hesaplama süresini makul tutmak adına yazarlar iki ayrı blok tasarlamıştır [@he2016]. ResNet-18 ve ResNet-34'te kullanılan Temel Blok (*Basic Block*), peş peşe iki adet $3 \times 3$ evrişimden oluşur. ResNet-50, 101 ve 152 gibi dev modellerde ise Darboğaz Bloğu (*Bottleneck*) devreye girer. Kum saatini andıran bu blok $1 \times 1$, $3 \times 3$ ve $1 \times 1$ evrişimlerini art arda dizer. İlk $1 \times 1$ katman kanal sayısını daraltır (örneğin 256'dan 64'e), asıl uzamsal işlem olan $3 \times 3$ evrişim bu dar alanda hızla yapılır, son $1 \times 1$ katman ise boyutu yeniden 256'ya genişletir. Katman düzeni @tbl-mimari içerisinde özetlenmektedir.
+
+| Katman Adı | Çıktı Boyutu | ResNet-34 (Temel Blok) | ResNet-50 (Darboğaz) | ResNet-152 (Darboğaz) |
+| :--- | :---: | :--- | :--- | :--- |
+| `conv1` | $112 \times 112$ | $7 \times 7$, 64 filtre, adım 2 | $7 \times 7$, 64 filtre, adım 2 | $7 \times 7$, 64 filtre, adım 2 |
+| `conv2_x` | $56 \times 56$ | $3 \times 3$ MaxPool (adım 2) + $[3 \times 3, 64] \times 3$ | $3 \times 3$ MaxPool (adım 2) + $[1 \times 1, 64;\ 3 \times 3, 64;\ 1 \times 1, 256] \times 3$ | $3 \times 3$ MaxPool (adım 2) + $[1 \times 1, 64;\ 3 \times 3, 64;\ 1 \times 1, 256] \times 3$ |
+| `conv3_x` | $28 \times 28$ | $[3 \times 3, 128] \times 4$ | $[1 \times 1, 128;\ 3 \times 3, 128;\ 1 \times 1, 512] \times 4$ | $[1 \times 1, 128;\ 3 \times 3, 128;\ 1 \times 1, 512] \times 8$ |
+| `conv4_x` | $14 \times 14$ | $[3 \times 3, 256] \times 6$ | $[1 \times 1, 256;\ 3 \times 3, 256;\ 1 \times 1, 1024] \times 6$ | $[1 \times 1, 256;\ 3 \times 3, 256;\ 1 \times 1, 1024] \times 36$ |
+| `conv5_x` | $7 \times 7$ | $[3 \times 3, 512] \times 3$ | $[1 \times 1, 512;\ 3 \times 3, 512;\ 1 \times 1, 2048] \times 3$ | $[1 \times 1, 512;\ 3 \times 3, 512;\ 1 \times 1, 2048] \times 3$ |
+| **Çıkış** | $1 \times 1$ | Global Average Pooling, 1000-d Tam Bağlantılı (FC), Softmax | Global Average Pooling, 1000-d Tam Bağlantılı (FC), Softmax | Global Average Pooling, 1000-d Tam Bağlantılı (FC), Softmax |
+| **FLOPs** | — | $3.6 \times 10^9$ | $3.8 \times 10^9$ | $11.3 \times 10^9$ |
+
+: ImageNet için ResNet Mimarilerinin Katman Yapısı ve Hesaplama Maliyeti [@he2016] {#tbl-mimari}
