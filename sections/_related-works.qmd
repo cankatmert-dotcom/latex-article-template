@@ -1,6 +1,11 @@
 # Related Works {#sec-related-works}
 
-Özgür et al. [@ozgur2021review] reviewed 90 articles.
-@tbl-related-works summarizes the related works.
+## Contribution to the Literature
 
-{{< include /tables/_table-related-works.qmd >}}
+ResNet'i dönemindeki diğer çalışmalardan ayıran şey, ağı daha karmaşık katmanlarla şişirmek yerine öğrenme hedefini yeniden tanımlamasıdır. Çok basit görünür ancak etkisi fazladır.
+
+VGG [@simonyan2015] gibi klasik düz ağlarda her katman bloğu doğrudan nihai dönüşümü ($\mathcal{H}(x)$) sıfırdan öğrenmeye zorlanır. ResNet bu yükü katmanların omuzundan alır. Girdiyi ($x$) yan taraftan doğrudan çıkışa taşır ve aradaki katmanlardan yalnızca girdiye eklenecek farkı, yani artık fonksiyonu ($\mathcal{F}(x)$) öğrenmesini ister [@he2016].
+
+Benzer bir kestirme yol fikri daha önce Highway Networks [@srivastava2015] çalışmasında da denenmişti. Ancak aralarında önemli bir fark var. Highway Networks, kestirme yoldan ne kadar bilgi geçeceğini belirlemek için öğrenilebilir kapı (*gating*) parametreleri kullanır. Kapılar sıfıra yaklaştığında bilgi yolu kapanabilir; üstelik bu kapılar modele ek parametre maliyeti bindirir. ResNet'in birim kestirme bağlantıları ise hiç ek parametre istemez. İşlem yükü getirmez ve bilgi akışını daima açık tutar.
+
+Bir diğer çarpıcı yenilik hesaplama verimliliğinde ortaya çıkar. VGG-16 ve VGG-19 derinleştikçe işlem maliyeti hızla tırmanır. ResNet ise darboğaz (*bottleneck*) bloğu ve çıkışta devasa tam bağlantılı katmanlar yerine küresel ortalama havuzlama (*Global Average Pooling*) kullanması sayesinde bu yapıyı bozdu. Şaşırtıcıdır ama 152 katmanlı ResNet-152, 19 katmanlı VGG-19'dan tam sekiz kat derindir; buna karşın harcadığı işlem gücü (FLOPs) VGG-19'dan daha düşüktür [@he2016]. GoogLeNet'in [@szegedy2015] çok dallı, ince ayar isteyen karmaşık Inception bloklarına kıyasla tek tip, sade ve kolayca ölçeklenebilir bir tasarım sunması da alana getirdiği pratik kazançlardan biridir.
