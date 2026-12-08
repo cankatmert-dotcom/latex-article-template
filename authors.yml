@@ -4,10 +4,10 @@
 # so you only need to edit this file.
 
 author:
-  - name: Atilla Özgür
-    email: atilla.ozgur@msu.edu.tr
+  - name: Cankat Mert AYAN
+    email: cankatmert@icloud.com
     corresponding: true
-    orcid: 0000-0002-8897-9350
+    orcid: 0000-2234-4453-2414
     affiliations:
       - ref: inst1
   - name: Firstname Lastname
